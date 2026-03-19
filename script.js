@@ -23,6 +23,7 @@ function addBookToLibrary(theName, theYear, theAuthor, thePages) {
     library.push(book)
 }
 
+// 
 function displayBooks() {
     container.innerHTML = ""
     library.forEach(book => {
@@ -34,8 +35,9 @@ function displayBooks() {
         <p>Pages: ${book.pages} pages</p>`
         container.appendChild(card)
     })
-    addBtn.addEventListener("click", () => {
-        addBookToLibrary()
-        displayBooks()
-    })
 }
+
+addBtn.addEventListener("click", () => {
+    addBookToLibrary()
+    displayBooks()
+})
