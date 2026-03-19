@@ -23,7 +23,7 @@ function addBookToLibrary(theName, theYear, theAuthor, thePages) {
     library.push(book)
 }
 
-// 
+// Display the created books to the webpage
 function displayBooks() {
     container.innerHTML = ""
     library.forEach(book => {
@@ -33,6 +33,7 @@ function displayBooks() {
         <p>Title: ${book.name}</p>
         <p>Author: ${book.author}</p>
         <p>Pages: ${book.pages} pages</p>`
+        card.style.cssText = "background: white; border-left: 3px solid brown; border-radius: 5px; padding: 10px; box-shadow: 1px 2px 2px rgb(158, 158, 158)"
         container.appendChild(card)
     })
 }
