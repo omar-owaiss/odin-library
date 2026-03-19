@@ -1,3 +1,7 @@
+const container = document.querySelector("#library-container")
+const addBtn = document.querySelector(".add-book-btn")
+
+// Constructor for the creation of book objects
 function Books(name, year, author, pages) {
     if (!new.target) {
         throw Error("Please use the new operator to call the constructor")
@@ -9,12 +13,29 @@ function Books(name, year, author, pages) {
     this.author = author
     this.pages = pages
 }
+
+// The array is the main storage of our created books
 let library = []
+
+// Create the books and add them to the library array
 function addBookToLibrary(theName, theYear, theAuthor, thePages) {
     const book = new Books(theName, theYear, theAuthor, thePages)
     library.push(book)
 }
-// const book1 = new Books("book1", 1972, "omar", 352)
-// const book2 = new Books("book2", 1958, "sara", 432)
-// const book3 = new Books("book3", 1996, "Nada", 267)
-// const book4 = new Books("book4", 1981, "Safwat", 573)
+
+function displayBooks() {
+    container.innerHTML = ""
+    library.forEach(book => {
+        const card = document.createElement("div")
+        card.classList.add("card")
+        card.innerHTML = `
+        <p>Title: ${book.name}</p>
+        <p>Author: ${book.author}</p>
+        <p>Pages: ${book.pages} pages</p>`
+        container.appendChild(card)
+    })
+    addBtn.addEventListener("click", () => {
+        addBookToLibrary()
+        displayBooks()
+    })
+}
