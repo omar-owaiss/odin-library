@@ -50,12 +50,73 @@ header {
     border-radius: 15px;
     color: white;
     font-weight: 600;
-    margin: 10px;
+    margin: 20px;
     border: none;
  }
 
  #library-container {
     display: flex;
+    justify-content: start;
     flex-wrap: wrap;
     gap: 20px;
+    align-self: flex-start;
  }
+
+ .card {
+    background: white; 
+    border-left: 3px solid brown; 
+    border-radius: 5px; 
+    padding: 10px; 
+    box-shadow: 1px 2px 2px rgb(158, 158, 158);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+ }
+
+ .card p {
+    border-bottom: 0.5px solid rgb(133, 133, 133);
+    padding: 5px;
+    width: 95%;
+    text-align: center;
+ }
+
+ .remove-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+    background-color: brown;
+  }
+
+  #dialog {
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid black;
+    margin: auto;
+    /* display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; */
+  }
+
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #close {
+   padding: 2px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  input {
+    width: 100%;
+  }

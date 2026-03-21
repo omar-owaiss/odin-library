@@ -1,5 +1,7 @@
 const container = document.querySelector("#library-container")
 const addBtn = document.querySelector(".add-book-btn")
+const dialog = document.getElementById("dialog")
+const closeBtn = document.getElementById("close")
 
 // Constructor for the creation of book objects
 function Books(name, year, author, pages) {
@@ -32,13 +34,21 @@ function displayBooks() {
         card.innerHTML = `
         <p>Title: ${book.name}</p>
         <p>Author: ${book.author}</p>
-        <p>Pages: ${book.pages} pages</p>`
-        card.style.cssText = "background: white; border-left: 3px solid brown; border-radius: 5px; padding: 10px; box-shadow: 1px 2px 2px rgb(158, 158, 158)"
+        <p>Pages: ${book.pages} pages</p>
+        <button class="remove-btn">Remove book</button>`
         container.appendChild(card)
+        const rmvBtn = document.querySelector(".remove-btn")
+        card.addEventListener("click", (event) => {card.remove()})
+
     })
 }
 
 addBtn.addEventListener("click", () => {
+    dialog.showModal()
     addBookToLibrary()
     displayBooks()
+})
+
+closeBtn.addEventListener("click", () => {
+    dialog.close()
 })
