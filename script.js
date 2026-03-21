@@ -2,6 +2,12 @@ const container = document.querySelector("#library-container")
 const addBtn = document.querySelector(".add-book-btn")
 const dialog = document.getElementById("dialog")
 const closeBtn = document.getElementById("close")
+const submitBtn = document.getElementById("submit")
+const nameInput = document.getElementById("name-input")
+const authorInput = document.getElementById("author-input")
+const pagesInput = document.getElementById("pages-input")
+const yearInput = document.getElementById("year-input")
+const form = document.getElementById("book-form")
 
 // Constructor for the creation of book objects
 function Books(name, year, author, pages) {
@@ -33,6 +39,7 @@ function displayBooks() {
         card.classList.add("card")
         card.innerHTML = `
         <p>Title: ${book.name}</p>
+        <p>Year: ${book.year}</p>
         <p>Author: ${book.author}</p>
         <p>Pages: ${book.pages} pages</p>
         <button class="remove-btn">Remove book</button>`
@@ -43,10 +50,21 @@ function displayBooks() {
     })
 }
 
+form.addEventListener("submit", (e) => {
+    e.preventDefault()
+
+    const name = nameInput.value
+    const year = yearInput.value
+    const author = authorInput.value
+    const pages = pagesInput.value
+    addBookToLibrary(name, year, author, pages)
+    displayBooks()
+    dialog.close()
+    form.reset()
+})
+
 addBtn.addEventListener("click", () => {
     dialog.showModal()
-    addBookToLibrary()
-    displayBooks()
 })
 
 closeBtn.addEventListener("click", () => {

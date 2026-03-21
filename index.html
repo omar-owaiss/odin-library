@@ -19,12 +19,16 @@
     </header>
     <main>
       <dialog id="dialog">
-        <form action="">
-          <label>Title: <input type="text" /></label
-          ><label>Author: <input type="text" /></label
-          ><label>Pages: <input type="text" /></label>
+        <form action="" method="dialog" id="book-form">
+          <label>Title: <input id="name-input" type="text" /></label
+          ><label>Year: <input id="year-input" type="number" /></label>
+          <label>Author: <input id="author-input" type="text" /></label
+          ><label>Pages: <input id="pages-input" type="number" /></label>
+          <div>
+            <button id="submit">submit</button>
+            <button id="close" type="button">close</button>
+          </div>
         </form>
-        <button id="close">close</button>
       </dialog>
       <div id="library-container"></div>
       <button class="add-book-btn">Add a book</button>

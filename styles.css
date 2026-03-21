@@ -95,10 +95,6 @@ header {
     border-radius: 10px;
     border: 1px solid black;
     margin: auto;
-    /* display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px; */
   }
 
   dialog[open] {
@@ -108,15 +104,31 @@ header {
     gap: 10px;
   }
 
-  #close {
+  /* #close {
    padding: 2px;
-  }
+  } */
 
   form {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
+
+  form div {
+   display: flex;
+   justify-content: space-between;
+   gap: 5px;
+  }
+
+  #submit, #close {
+   flex: 1;
+   padding: 3px;
+   background-color: rgb(97, 73, 73);
+   color: white;
+   border: none;
+   border-radius: 5px;
+  }
+
   input {
     width: 100%;
   }
