@@ -82,7 +82,7 @@ header {
     text-align: center;
  }
 
- .remove-btn {
+ .remove-btn, .toggle-btn {
     border: none;
     border-radius: 10px;
     padding: 10px;

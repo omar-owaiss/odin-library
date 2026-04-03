@@ -10,7 +10,7 @@ const yearInput = document.getElementById("year-input")
 const form = document.getElementById("book-form")
 
 // Constructor for the creation of book objects
-function Books(name, year, author, pages) {
+function Books(name, year, author, pages, read = false) {
     if (!new.target) {
         throw Error("Please use the new operator to call the constructor")
     }
@@ -20,6 +20,11 @@ function Books(name, year, author, pages) {
     this.year = year
     this.author = author
     this.pages = pages
+    this.read = read
+}
+
+Books.prototype.toggleRead = function () {
+    this.read = !this.read
 }
 
 // The array is the main storage of our created books
@@ -41,11 +46,20 @@ function displayBooks() {
         <p>Title: ${book.name}</p>
         <p>Year: ${book.year}</p>
         <p>Author: ${book.author}</p>
-        <p>Pages: ${book.pages} pages</p>
-        <button class="remove-btn">Remove book</button>`
+        <p>Pages: ${book.pages} pages</p>`
         container.appendChild(card)
-        const rmvBtn = document.querySelector(".remove-btn")
-        card.addEventListener("click", (event) => {card.remove()})
+        const rmvBtn = document.createElement("button")
+        rmvBtn.textContent = "Remove"
+        rmvBtn.classList.add("remove-btn")
+        rmvBtn.addEventListener("click", () => {card.remove()})
+        const toggleBtn = document.createElement("button")
+        toggleBtn.classList.add("toggle-btn")
+        toggleBtn.textContent = book.read ? "Read ✅" : "Not Read ❌"
+        card.append(toggleBtn, rmvBtn)
+        toggleBtn.addEventListener("click", () => {
+            book.toggleRead()
+            displayBooks()
+        })
 
     })
 }
